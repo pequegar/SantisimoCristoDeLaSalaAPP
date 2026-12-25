@@ -126,4 +126,12 @@ git clone https://github.com/pequegar/SantisimoCristoDeLaSalaAPP.git
 ```
 
 ## 👨‍💻 Autor
+Proyecto desarrollado por Ignacio Rodríguez.
 
+Desarrollo Android utilizando Kotlin y Jetpack Compose.
+
+<p align="center">
+  <b>🎓 Santísimo Cristo de la Sala APP</b>
+  <br/>
+  <i>Tecnología al servicio de la educación.</i>
+</p>
