@@ -61,13 +61,13 @@ La propuesta visual utiliza una combinación de colores suaves para conseguir un
 ```text
 SantisimoCristoDeLaSalaAPP/
 │
-└── IncidUwU/
+└── SantisimoCristoDeLaSala/
     │
     ├── app/
     │   └── src/
     │       └── main/
     │           ├── java/
-    │           │   └── com/ignacio/inciduwu/
+    │           │   └── com/ignacio/santisimocristodelasala/
     │           │       ├── model/
     │           │       ├── ui/
     │           │       │   ├── components/
