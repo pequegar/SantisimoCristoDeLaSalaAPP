@@ -13,19 +13,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ignacio.santisimocristodelasala.R
-import com.ignacio.santisimocristodelasala.ui.theme.SantisimoCristoDeLaSalaTheme
 
 @Composable
-fun Bienvenida(onEntrar: (String) -> Unit, modifier: Modifier = Modifier) {
+fun Bienvenido(onEntrar: (String) -> Unit, modifier: Modifier = Modifier) {
     var usuario by rememberSaveable() { mutableStateOf("") }
     Column(
         modifier = modifier
@@ -44,13 +41,14 @@ fun Bienvenida(onEntrar: (String) -> Unit, modifier: Modifier = Modifier) {
         OutlinedTextField(
             value = usuario,
             onValueChange = { usuario = it },
-            label = { Text("Usuario") },
+            label = { Text("Contraseña") },
             singleLine = true,
             modifier = Modifier.padding(top = 24.dp)
         )
         Button(
             onClick = { onEntrar(usuario.trim()) },
-            enabled = usuario.isNotBlank(),
+            //le añado al enabled que si la contraseña de la profesora no es esa no deje pulsar el boton-
+            enabled = usuario.isNotBlank() && usuario.equals("cla0608",true),
             modifier = modifier.padding(top = 24.dp)
         ) {
             Text("Entrar")

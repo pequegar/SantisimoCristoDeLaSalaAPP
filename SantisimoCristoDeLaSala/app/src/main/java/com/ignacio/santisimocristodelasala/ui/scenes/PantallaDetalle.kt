@@ -13,7 +13,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -26,14 +25,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ignacio.santisimocristodelasala.model.Alumno
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaDetalle(incidencia: Alumno, onVolver: () -> Unit, onCerrar: () -> Unit) {
+fun PantallaDetalle(alumno: Alumno, onVolver: () -> Unit, onCerrar: () -> Unit) {
     var confirmar by remember { mutableStateOf(false) }
     val snackBar = remember { SnackbarHostState() }
     //acciones que se ejecutan mientras se ejecutan otras
@@ -41,7 +39,13 @@ fun PantallaDetalle(incidencia: Alumno, onVolver: () -> Unit, onCerrar: () -> Un
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Incidencia - ${incidencia.nombre}") },
+                title = {
+                    if(alumno.id == 0){
+                        Text("Admin Suprema - ${alumno.nombre}")
+                    }else{
+                        Text("Alumno - ${alumno.nombre}")
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = onVolver) {
                         Icon(
@@ -59,12 +63,12 @@ fun PantallaDetalle(incidencia: Alumno, onVolver: () -> Unit, onCerrar: () -> Un
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp)
         ) {
-            Text(incidencia.nombre, style = MaterialTheme.typography.headlineMedium)
-            Text("$incidencia.nota")
-            Text(if (incidencia.cerrada) "Cerrada" else "Abierta")
+            Text(alumno.nombre, style = MaterialTheme.typography.headlineMedium)
+            Text("Nota: "+alumno.nota.toString())
+            Text(if (alumno.cerrada) "Cerrada" else "Abierta")
         }
-        if (!incidencia.cerrada) {
-            Button(onClick = { confirmar = true }, modifier = Modifier.fillMaxWidth()) {
+        if (!alumno.cerrada) {
+            Button(onClick = { confirmar = true }, modifier = Modifier.padding(top = 24.dp)) {
                 Text("Cerrar alumno")
             }
         }

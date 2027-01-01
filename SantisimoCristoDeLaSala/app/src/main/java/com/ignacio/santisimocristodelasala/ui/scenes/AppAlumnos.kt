@@ -20,23 +20,24 @@ import com.ignacio.santisimocristodelasala.model.alumnos
 @Composable
 fun AppAlumnos() {
     val nav = rememberNavController()
-    var tecnico by rememberSaveable { mutableStateOf("") }
+    var contraseña by rememberSaveable { mutableStateOf("") }
+    var idAlumno by rememberSaveable { mutableStateOf("") }
     val alumnos = remember { mutableListOf<Alumno>().apply { addAll(alumnos) } }
 
-    fun cerrar (id: Int){
+    fun cerrar(id: Int) {
         val i = alumnos.indexOfFirst { it.id == id }
-        if(i>=0) alumnos[i] = alumnos[i].copy(cerrada = true)
+        if (i >= 0) alumnos[i] = alumnos[i].copy(cerrada = true)
 
     }
 
-    NavHost(nav, startDestination = "Bienvenida") {
-        composable("Bienvenida") {
+    NavHost(nav, startDestination = "Bienvenido") {
+        composable("Bienvenido") {
             Scaffold { padding ->
-                Bienvenida(
-                    onEntrar = { nombre ->
-                        tecnico = nombre
-                        nav.navigate("Lista") {
-                            popUpTo("Bienvenida") {
+                Bienvenido(
+                    onEntrar = { contrasenia ->
+                        contraseña = contrasenia
+                        nav.navigate("Lista Profesora") {
+                            popUpTo("Bienvenido") {
                                 inclusive = true
                             }
                         }
@@ -45,21 +46,35 @@ fun AppAlumnos() {
                 )
             }
         }
-        composable("Lista") {
+        composable("Lista Profesora") {
             PantallaListaProfe(
-                profe = tecnico,
+                profe = contraseña,
                 alumnos = alumnos,
                 onAbrir = { id ->
                     nav.navigate("detalle/$id")
+                },
+                //funcion para que al pulsar el boton para volver a la pagina principal
+                //te devuelva la pagina principal mediante el navhost
+                onVolverInicio = {
+                    nav.navigate("Bienvenido") {
+                        popUpTo("Lista Profesora") {
+                            inclusive = true
+                        }
+                    }
                 }
             )
+        }
+        composable ( "Perfil Alumno" ){
 
         }
         composable("detalle/{id}") { entrada ->
             val id = entrada.arguments?.getString("id")?.toIntOrNull()
-            val incidencia = alumnos.find { it.id == id }
-            if (incidencia != null) {
-                PantallaDetalle(incidencia, onVolver = { nav.popBackStack() }, onCerrar = {cerrar(incidencia.id)})
+            val alumno = alumnos.find { it.id == id }
+            if (alumno != null) {
+                PantallaDetalle(
+                    alumno,
+                    onVolver = { nav.popBackStack() },
+                    onCerrar = { cerrar(alumno.id) })
             }
         }
     }

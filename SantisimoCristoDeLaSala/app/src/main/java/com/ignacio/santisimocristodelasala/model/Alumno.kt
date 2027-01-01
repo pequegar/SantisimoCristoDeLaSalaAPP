@@ -9,5 +9,5 @@ data class Alumno(
 )
 
 val alumnos = listOf(
-    Alumno(1,"nacho",1)
+    Alumno(0,"Claudia",1)
 )

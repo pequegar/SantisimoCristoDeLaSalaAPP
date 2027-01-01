@@ -28,10 +28,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ignacio.santisimocristodelasala.model.Alumno
-import com.ignacio.santisimocristodelasala.ui.components.IncidenciaCard
+import com.ignacio.santisimocristodelasala.ui.components.AlumnoCard
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
+import androidx.compose.material3.Button
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.buildAnnotatedString
@@ -41,7 +47,12 @@ import androidx.compose.ui.text.style.TextDecoration
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaListaProfe(profe: String, alumnos: List<Alumno>, onAbrir: (Int) -> Unit) {
+fun PantallaListaProfe(
+    profe: String,
+    alumnos: List<Alumno>,
+    onAbrir: (Int) -> Unit,
+    onVolverInicio: () -> Unit
+) {
 
     var menuAbierto by remember { mutableStateOf(false) }
     var ocultarCerradas by rememberSaveable { mutableStateOf(false) }
@@ -56,7 +67,20 @@ fun PantallaListaProfe(profe: String, alumnos: List<Alumno>, onAbrir: (Int) -> U
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Usuario - $profe")
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        IconButton(
+                            onClick = onVolverInicio
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.KeyboardArrowLeft,
+                                contentDescription = "Volver al inicio"
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("Claudia Lerda")
+                    }
                 },
                 actions = {
                     IconButton(onClick = { menuAbierto = true }) {
@@ -92,7 +116,7 @@ fun PantallaListaProfe(profe: String, alumnos: List<Alumno>, onAbrir: (Int) -> U
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(visibles, key = { it.id }) { incidencia ->
-                IncidenciaCard(incidencia, onCLick = { onAbrir(incidencia.id) })
+                AlumnoCard(incidencia, onCLick = { onAbrir(incidencia.id) })
             }
         }
     }
@@ -192,7 +216,7 @@ fun PantallaListaAlumno(alumno: String, alumnos: List<Alumno>, onAbrir: (Int) ->
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(visibles, key = { it.id }) { incidencia ->
-                IncidenciaCard(incidencia, onCLick = { onAbrir(incidencia.id) })
+                AlumnoCard(incidencia, onCLick = { onAbrir(incidencia.id) })
             }
         }
     }
