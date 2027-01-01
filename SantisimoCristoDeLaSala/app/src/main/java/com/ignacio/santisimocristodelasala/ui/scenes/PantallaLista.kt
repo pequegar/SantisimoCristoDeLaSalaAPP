@@ -1,7 +1,6 @@
 package com.ignacio.santisimocristodelasala.ui.scenes
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -27,26 +26,37 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ignacio.santisimocristodelasala.model.Incidencia
+import com.ignacio.santisimocristodelasala.model.Alumno
 import com.ignacio.santisimocristodelasala.ui.components.IncidenciaCard
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextDecoration
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun pantallaLista(tecnico: String, incidencias: List<Incidencia>, onAbrir: (Int) -> Unit) {
+fun PantallaListaProfe(profe: String, alumnos: List<Alumno>, onAbrir: (Int) -> Unit) {
 
     var menuAbierto by remember { mutableStateOf(false) }
     var ocultarCerradas by rememberSaveable { mutableStateOf(false) }
     var acercaDe by remember { mutableStateOf(false) }
-    val visibles = if (ocultarCerradas) incidencias.filter { it.cerrada } else incidencias
+    val visibles = if (ocultarCerradas) alumnos.filter { it.cerrada } else alumnos
+    var mostrarDialogo by remember { mutableStateOf(false) }
+    //variable para controlar el contexto actual desde Compose
+    val context = LocalContext.current
 
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Usuario - $tecnico")
+                    Text("Usuario - $profe")
                 },
                 actions = {
                     IconButton(onClick = { menuAbierto = true }) {
@@ -57,18 +67,21 @@ fun pantallaLista(tecnico: String, incidencias: List<Incidencia>, onAbrir: (Int)
                         onDismissRequest = { menuAbierto = false }) {
                         DropdownMenuItem(
                             text = { Text(if (!ocultarCerradas) "Mostrar cerradas" else "Mostrar todas") },
-                            onClick = { ocultarCerradas = !ocultarCerradas ; menuAbierto = false }
+                            onClick = { ocultarCerradas = !ocultarCerradas; menuAbierto = false }
                         )
                         DropdownMenuItem(
                             text = { Text("Acerca de") },
-                            onClick = { acercaDe = true ; menuAbierto = false}
+                            onClick = { acercaDe = true; menuAbierto = false }
                         )
                     }
                 })
         },
+        //boton de añadir alumnos
         floatingActionButton = {
-            FloatingActionButton(onClick = {}) {
-                Icon(Icons.Default.Add, contentDescription = "boton de mierda")
+            FloatingActionButton(onClick = {
+                mostrarDialogo = true
+            }) {
+                Icon(Icons.Default.Add, contentDescription = "Añadir alumno")
             }
         }) { padding ->
         LazyColumn(
@@ -86,11 +99,142 @@ fun pantallaLista(tecnico: String, incidencias: List<Incidencia>, onAbrir: (Int)
     if (acercaDe) {
         AlertDialog(
             onDismissRequest = { acercaDe = false },
-            title = { Text("Incidencias IES Julio Verne") },
-            text = {Text("Version 1.0 Creado por Ignacio Rodriguez")},
-            confirmButton = { TextButton(onClick = {acercaDe = false}){
-                Text("Cerrar")
-            } }
+            title = { Text("Proyecto TFG para Claudia Rodriguez Garcia") },
+            //un poco de spam de mi github para que consulten mis proyectos
+            //(mis proyectos son mas pobres que yo)
+            text = {
+                val url = "https://github.com/pequegar"
+
+                Text(
+                    buildAnnotatedString {
+                        append("Version 1.0 Creado por Ignacio Rodriguez Garcia")
+                        append("\n\nPara consultar mis proyectos entra ")
+
+                        pushStringAnnotation(
+                            tag = "URL",
+                            annotation = url
+                        )
+                        withStyle(
+                            SpanStyle(
+                                color = Color.Blue,
+                                textDecoration = TextDecoration.Underline
+                            )
+                        ) {
+                            append("aquí")
+                        }
+                        pop()
+                    },
+                    modifier = Modifier.clickable {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        context.startActivity(intent)
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { acercaDe = false }) {
+                    Text("Cerrar")
+                }
+            }
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PantallaListaAlumno(alumno: String, alumnos: List<Alumno>, onAbrir: (Int) -> Unit) {
+
+    var menuAbierto by remember { mutableStateOf(false) }
+    var ocultarCerradas by rememberSaveable { mutableStateOf(false) }
+    var acercaDe by remember { mutableStateOf(false) }
+    val visibles = if (ocultarCerradas) alumnos.filter { it.cerrada } else alumnos
+    var mostrarDialogo by remember { mutableStateOf(false) }
+    //variable para controlar el contexto actual desde Compose
+    val context = LocalContext.current
+
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("Usuario - $alumno")
+                },
+                actions = {
+                    IconButton(onClick = { menuAbierto = true }) {
+                        Icon(Icons.Default.MoreVert, contentDescription = "boton de mierda")
+                    }
+                    DropdownMenu(
+                        expanded = menuAbierto,
+                        onDismissRequest = { menuAbierto = false }) {
+                        DropdownMenuItem(
+                            text = { Text(if (!ocultarCerradas) "Mostrar cerradas" else "Mostrar todas") },
+                            onClick = { ocultarCerradas = !ocultarCerradas; menuAbierto = false }
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Acerca de") },
+                            onClick = { acercaDe = true; menuAbierto = false }
+                        )
+                    }
+                })
+        },
+        //boton de añadir alumnos
+        floatingActionButton = {
+            FloatingActionButton(onClick = {
+                mostrarDialogo = true
+            }) {
+                Icon(Icons.Default.Add, contentDescription = "Añadir alumno")
+            }
+        }) { padding ->
+        LazyColumn(
+            modifier = Modifier
+                .padding(padding)
+                .padding(16.dp),
+            contentPadding = PaddingValues(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(visibles, key = { it.id }) { incidencia ->
+                IncidenciaCard(incidencia, onCLick = { onAbrir(incidencia.id) })
+            }
+        }
+    }
+    if (acercaDe) {
+        AlertDialog(
+            onDismissRequest = { acercaDe = false },
+            title = { Text("Proyecto TFG para Claudia Rodriguez Garcia") },
+            //un poco de spam de mi github para que consulten mis proyectos
+            //(mis proyectos son mas pobres que yo)
+            text = {
+                val url = "https://github.com/pequegar"
+
+                Text(
+                    buildAnnotatedString {
+                        append("Version 1.0 Creado por Ignacio Rodriguez Garcia")
+                        append("\n\nPara consultar mis proyectos entra ")
+
+                        pushStringAnnotation(
+                            tag = "URL",
+                            annotation = url
+                        )
+                        withStyle(
+                            SpanStyle(
+                                color = Color.Blue,
+                                textDecoration = TextDecoration.Underline
+                            )
+                        ) {
+                            append("aquí")
+                        }
+                        pop()
+                    },
+                    modifier = Modifier.clickable {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        context.startActivity(intent)
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { acercaDe = false }) {
+                    Text("Cerrar")
+                }
+            }
         )
     }
 }

@@ -26,13 +26,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ignacio.santisimocristodelasala.model.Incidencia
+import com.ignacio.santisimocristodelasala.model.Alumno
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaDetalle(incidencia: Incidencia, onVolver: () -> Unit, onCerrar: () -> Unit) {
+fun PantallaDetalle(incidencia: Alumno, onVolver: () -> Unit, onCerrar: () -> Unit) {
     var confirmar by remember { mutableStateOf(false) }
     val snackBar = remember { SnackbarHostState() }
     //acciones que se ejecutan mientras se ejecutan otras
@@ -40,7 +41,7 @@ fun PantallaDetalle(incidencia: Incidencia, onVolver: () -> Unit, onCerrar: () -
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Incidencia - ${incidencia.titulo}") },
+                title = { Text("Incidencia - ${incidencia.nombre}") },
                 navigationIcon = {
                     IconButton(onClick = onVolver) {
                         Icon(
@@ -58,15 +59,13 @@ fun PantallaDetalle(incidencia: Incidencia, onVolver: () -> Unit, onCerrar: () -
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp)
         ) {
-            Text(incidencia.titulo, style = MaterialTheme.typography.headlineMedium)
-            Text(incidencia.aula)
-            Text(incidencia.prioridad.etiqueta)
+            Text(incidencia.nombre, style = MaterialTheme.typography.headlineMedium)
+            Text("$incidencia.nota")
             Text(if (incidencia.cerrada) "Cerrada" else "Abierta")
-            Text(incidencia.descripcion, style = MaterialTheme.typography.headlineSmall)
         }
         if (!incidencia.cerrada) {
             Button(onClick = { confirmar = true }, modifier = Modifier.fillMaxWidth()) {
-                Text("Cerrar incidencia")
+                Text("Cerrar alumno")
             }
         }
     }
@@ -76,24 +75,24 @@ fun PantallaDetalle(incidencia: Incidencia, onVolver: () -> Unit, onCerrar: () -
                 confirmar = false
             },
             title = {
-                Text("¿Quieres cerrar la incidencia?")
+                Text("¿Quieres cerrar el alumno?")
             },
             text = {
                 Text("Pulsa cancelar para resolverla.")
             },
             confirmButton = {
-                TextButton(onClick ={
+                TextButton(onClick = {
                     confirmar = false
                     onCerrar()
                     scope.launch {
-                        snackBar.showSnackbar("Incidencia cerrada")
+                        snackBar.showSnackbar("Alumno cerrado")
                     }
                 }) {
                     Text("Cerrar")
                 }
             },
             dismissButton = {
-                TextButton(onClick = {confirmar=true}) {
+                TextButton(onClick = { confirmar = true }) {
                     Text("Cancelar")
                 }
             }

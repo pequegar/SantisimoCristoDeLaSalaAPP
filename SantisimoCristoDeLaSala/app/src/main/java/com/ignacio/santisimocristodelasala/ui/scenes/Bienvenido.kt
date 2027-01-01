@@ -36,11 +36,11 @@ fun Bienvenida(onEntrar: (String) -> Unit, modifier: Modifier = Modifier) {
     ) {
         Image(
             painter = painterResource(R.drawable.logo),
-            contentDescription = "Logo anti judios",
+            contentDescription = "Logo de bienvenida",
             modifier = modifier.size(120.dp)
         )
-        Text("Incidencias Tic", style = MaterialTheme.typography.headlineMedium)
-        Text("Departamento Informatica", style = MaterialTheme.typography.bodyLarge)
+        Text("Gestion de alumnado", style = MaterialTheme.typography.headlineMedium)
+        Text("Departamento Conocimiento del Medio", style = MaterialTheme.typography.bodyLarge)
         OutlinedTextField(
             value = usuario,
             onValueChange = { usuario = it },
